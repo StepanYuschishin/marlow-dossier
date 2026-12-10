@@ -20,9 +20,9 @@ from __future__ import annotations
 # Write plain numbers: 15 for 15%, 100000 for $100,000.
 # ---------------------------------------------------------------------------
 
-SUBSIDIARY_REVENUE_SHARE = None   # Rule 2: a subsidiary above this % of revenue needs its financials in Vault.
-RELATED_PARTY_AMOUNT = None       # Rule 3: a payment to a related party above this many dollars needs disclosing.
-RELATED_PARTY_OWNERSHIP = None    # Rule 3: a director who owns at least this % of the payee makes it a related party.
+SUBSIDIARY_REVENUE_SHARE = 20   # Rule 2: a subsidiary above this % of revenue needs its financials in Vault.
+RELATED_PARTY_AMOUNT = 250000       # Rule 3: a payment to a related party above this many dollars needs disclosing.
+RELATED_PARTY_OWNERSHIP = 30    # Rule 3: a director who owns at least this % of the payee makes it a related party.
 
 INTEREST_COVERAGE_FLOOR = 2.0     # Rule 1: already in Ledger. An open breach needs a waiver on file.
 
