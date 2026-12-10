@@ -4,7 +4,7 @@ Between sessions. Not graded. About 45 to 60 minutes. Skip it if you have no sys
 
 Do not use em dashes or en dashes in anything you write. Use commas, colons, or full stops.
 
-Marlow's one Harbor trace is the submission. This page does not add a sixth Marlow tool and does not change `04-build/proof-of-concept.md`.
+The eval grid in `04-build/evals/results.md` is the submission. This page does not add a sixth Marlow tool and does not change `04-build/proof-of-concept.md`.
 
 1. Pick one read-only lookup on a system you can actually reach. Same shape as the adapter: one call, one log line, one refusal you can show.
 2. Bring back one trace and one sentence on what the product should absorb.

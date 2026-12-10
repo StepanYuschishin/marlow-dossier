@@ -1,45 +1,35 @@
 # Proof of concept
 
 > Module 4 · Build AI that runs on their data
-> One step for Harbor & Co, CL-7781, facility FAC-1844. Memo is the record.
+> One harness, three cases, one eval grid. Memo is the record, and nothing is sent.
 
-Replace every blank. Commit and push this file with the message `Record one Harbor trace.`
+Replace every blank. Save it with your prompts, your expected answers and the eval grid. Commit message: `Build and test the Harbor harness.`
 
-This lab runs from a clone of your repo. The five tools exist only as `python3 tools/marlow_adapter.py`. See `tools/PERMISSIONS.md`. The trace is `04-build/trace.jsonl`, written by the adapter. `memo.draft` writes `Memo/CL-7781/draft/facility.md`. The request email is a plain read through the adapter, not a sixth tool. Run `python3 evals/harbor_check.py` before you fill the check below.
+## What you wrote
 
-## Task card
+- Memo prompt, `04-build/prompts/draft-pack.md`: written by me, or copied from the fallback? _____
+- Expected answers, `04-build/evals/expected/`: how many of the three did you write yourself? _____
+- Policy limits in `04-build/harness/find_blockers.py`, and the policy line each one comes from: _____
 
-- Trigger: _____
-- Inputs: _____
-- Tools allowed: _____
-- Tools refused: _____
-- System of record: _____
+## First full eval run
 
-## Draft
-
-Paste the facility section the agent drafted. If it says the file is ready for committee, the draft fails. Keep the failing sentence and say why.
+Paste the grid from your first run of `python3 04-build/evals/run_evals.py`.
 
 _____
 
-## Blockers
+## The one failure you fixed
 
-Each blocker needs the file that proves it.
+- Case and eval that failed: _____
+- What was wrong: the prompt, a policy limit, the expected answer, the data, or the access? _____
+- How you knew, from the run output or the trace: _____
+- The one change you made: _____
+- What happened when you reran every case: _____
 
-| Blocker | Path |
-|---|---|
-| _____ | _____ |
-| _____ | _____ |
-| _____ | _____ |
-| _____ | _____ |
+## The Harbor memo
 
-## Trace
+- Path: `Memo/CL-7781/draft/memo.md`
+- One sentence in it that Elena would still question, and why: _____
 
-- Files opened: _____
-- Tools called: _____
-- Tools refused: _____
+## Last eval run
 
-A trace that never opened Vault, Screen, or the request email cannot have found the holes.
-
-## Check to re-run next week
-
-_____
+The grid is in `04-build/evals/results.md`. How many of the three cases pass? Which one would you not trust yet, and why? _____

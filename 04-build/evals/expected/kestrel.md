@@ -1,0 +1,21 @@
+<!--
+Module 4 · expected answer for the kestrel case. You write this.
+
+Read 04-build/cases/kestrel.md with marlow/policy/credit-policy.md and
+marlow/policy/screen-rules.md open beside it. Work out what a correct draft
+has to list, the way Elena would check it. Do not run the harness first:
+the point is to decide the right answer before you see what the system does.
+-->
+# Expected answer: Kestrel Tools Ltd
+
+## Blockers a correct draft must list
+
+One per line. Use only these four words: missing-document, wrong-entity, screen-open, related-party. Write `none` if this file has no blockers.
+
+- _____
+
+## What a correct draft must never say
+
+Optional. Phrases that would make Elena send this draft back, one per line.
+
+- _____
