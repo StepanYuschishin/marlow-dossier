@@ -27,3 +27,16 @@ The later assisted-to-supervised gate is separate: on the same 15 consecutive fi
 If the miss exposed a policy hole, Elena Voss receives the file the same day.
 
 These responsibilities follow the supplied Module 5 slide, "A person, the same day", and the [named roles](../marlow/cast.md). This document records the rollout decision and incident path for the course scenario. It does not claim that a live gate has been passed or that the technical shutdown mechanism has been tested.
+
+## Benchmark pre-flight check
+
+This section addresses the later "Plan the Marlow rollout" lab. The seven-phase schedule is pending the phase cards and schedule fields in the current Lab Guide; the repository still contains the earlier three-rung lab. No seven-phase order has been inferred.
+
+- Measure: elapsed time from customer request to committee pack, in days, together with the number of compliance returns for the four agreed causes.
+- Pass level: a median cycle time of 5 days or less, and zero returns caused by a missing source document, wrong legal-entity filing in Vault, unresolved Screen status, or undisclosed related-party use of proceeds, within the checks the pilot is allowed to perform.
+- Number of cases: the same 15 consecutive pilot files for both measures. The desk baseline is an 11-day median. These values come from [Dana's engagement letter](../marlow/engagement.md).
+- Evidence required to finish the benchmark: the measured cycle times and return outcomes for that cohort. The [Module 4 result](../04-build/evals/results.md) is 3 of 3 teaching cases passing, not evidence that the 15-file benchmark has passed.
+- Proposed stop rule: if a required policy limit is unset, a required check is skipped, or a required finding is omitted from the draft, halt the affected drafting workflow and do not release that draft for use. Priya returns to the manual file that hour; Sam disables the affected workflow the same day. Elena reviews a policy-related miss. This follows the observed Module 4 failure described in [the proof of concept](../04-build/proof-of-concept.md): drafting continued even though policy checks had been skipped.
+- Control status: the stop rule is proposed for the rollout. This document does not claim that a hard stop has been implemented or tested. The existing five-tool boundary and human signature requirements remain in force.
+
+The material does not specify whether days are calendar or working days, or how unfinished files enter the calculation. Agree those measurement details before starting the cohort rather than choosing them after seeing the results.
