@@ -6,7 +6,7 @@ From: the FDE on the Marlow pilot
 
 ## What happened, and when
 
-Northline moved its Screen feed from v2 to v3 at midnight on Sunday, but the pilot continued calling the old v2 endpoint. From Monday 00:02, Screen requests received no answer and timed out after 30 seconds. The drafting workflow substituted "review, case: none" when no authoritative status arrived. This affected six drafts from the overnight and 09:04 runs. At 11:17 Elena confirmed the feed change, and at 11:47 Marlow IT pointed the pilot to v3. A Kestrel canary at 11:49 returned the real status, clear, in 190 ms. All six affected drafts were regenerated at 11:57; Priya confirmed the updated queue at 12:04.
+At 00:02 Monday, Northline's Screen feed stopped responding. Northline had migrated its API from v2 to v3, but our integration was still calling v2. Each request timed out after 30 seconds, causing drafts to display "review, case: none" without verified screening data. The issue was identified at 11:00 and the connection was restored at 11:47.
 
 ### Timeline (Monday)
 
@@ -33,14 +33,18 @@ Fix today. Why: Northline's Screen feed is not responding. All six drafts show "
 
 ## Who it affected
 
-Six files in Priya's queue: Albury Tooling (CL-6610) and Fenmore Dairy (CL-6633), drafted at 00:02; Kestrel Tools (CL-5120), Harbor & Co (CL-7781), Copperline Foods (CL-7045) and Ridgeway Print (CL-6702), drafted at 09:04. Every affected draft displayed "review, case: none" without a genuine Screen response. Priya was told not to submit Kestrel's affected draft ahead of its 14:00 committee slot. This incident record does not establish that any draft was sent externally.
+Six credit files were affected: Albury Tooling, Fenmore Dairy, Kestrel Tools, Harbor & Co, Copperline Foods and Ridgeway Print.
+
+Two drafts were generated at 00:02 and four at 09:04. All displayed unverified screening statuses. Priya was instructed not to submit Kestrel's affected draft before its 14:00 committee meeting.
 
 ## What we did and what happens next
 
-We identified the Screen request timeouts in the run history and trace, chose Fix today, and instructed Priya to hold the affected Kestrel draft. Elena received evidence and confirmed that Northline had migrated the feed from v2 to v3. Marlow IT updated the pilot endpoint at 11:47. The isolated Kestrel canary returned clear in 190 ms. We then regenerated all six drafts with fresh data. The updated queue showed clear for Albury, Fenmore, Kestrel and Ridgeway; Harbor remained review (NS-4491), and Copperline remained review (NS-5102). Priya confirmed the new queue at 12:04; she remains responsible for reviewing all other blockers before any committee submission.
+We investigated the trace, notified Priya and Elena, and identified the outdated Northline v2 connection. Marlow IT switched the integration to v3 at 11:47.
 
-Proposed preventive action, not yet implemented: Marlow IT should add an integration health check and an alert for vendor feed version changes by Tuesday, the next business day. If an authoritative Screen read times out, the workflow should block use of the affected draft and surface a distinct source-unavailable error rather than presenting a synthetic review status as a confirmed screening result. The owner and deadline are proposed for confirmation.
+A Kestrel canary test passed at 11:49, returning "clear" in 190 ms. All six affected drafts were regenerated at 11:57, and Priya confirmed the updated queue at 12:04.
+
+Next, Marlow IT should implement integration health monitoring and alerts for API version changes. Any unavailable screening status should block use of the affected draft rather than appear as a verified result. Target: Tuesday, subject to owner confirmation.
 
 ## When you will hear from us again
 
-Next incident status update to Elena, Dana and Priya by 13:00 Monday, ahead of Kestrel's 14:00 committee slot. Report separately when the preventive control is assigned, implemented and verified; do not treat the restored feed alone as proof that the recurrence risk is closed.
+Elena, Dana and Priya will receive the next incident status update by 13:00 Monday, before Kestrel's 14:00 committee meeting. The update will confirm recovery status and outstanding preventive actions.
