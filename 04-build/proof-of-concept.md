@@ -40,7 +40,7 @@ After that isolated fix, setting `RELATED_PARTY_AMOUNT = 250000` and `RELATED_PA
 ## The Harbor memo
 
 - Path: [Memo/CL-7781/draft/memo.md](../Memo/CL-7781/draft/memo.md).
-- One sentence Elena would question from the earlier draft: "Відкриті три блокери." In Harbor run `20261210-225013`, the related-party check was still skipped, but drafting continued. The draft disclosed the $600,000 payment, yet its statement of three blockers presented an incomplete set of deterministic findings as complete. Elena would ask whether all applicable policy checks had actually run.
+- One sentence Elena would question from the earlier draft: "Three open blockers." In Harbor run `20261210-225013`, the related-party check was still skipped, but drafting continued. The draft disclosed the $600,000 payment, yet its statement of three blockers presented an incomplete set of deterministic findings as complete. Elena would ask whether all applicable policy checks had actually run.
 - Current saved memo: it now identifies four matters requiring human action, including review of the related-party disclosure, and retains Screen status `review`. The earlier three-blocker sentence is a historical failure example, not the current memo's wording.
 
 ## Last eval run
