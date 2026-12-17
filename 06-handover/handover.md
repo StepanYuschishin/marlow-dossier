@@ -1,44 +1,82 @@
-# Handover
+# Handover pack
 
-> Module 6 · Write a handover pack the owner can run
-> The pack Sam can run after 18 December 2026.
+> Module 6 · Write a Handover Pack the Owner Can Run
+> Client Marlow Commercial Banking
 
-Replace every blank. Commit this file with the message `Write the Marlow handover.` Then close the Marlow files.
+## Who takes over
 
-## Runbook
+Technical owner: Sam Okonkwo
 
-Four pages, enough that two analysts can run Tuesday. Link the files they open. Do not paste the whole case.
+Domain champion: Priya Shah
 
-_____
+Why these two: Sam Okonkwo is the named operational owner after handover. He coordinates the desk and escalates integration failures to Marlow IT. Priya Shah is the domain champion because she uses the drafts, understands the credit workflow and remains accountable for what goes to committee. A named technical engineer and documented technical escalation ownership are still missing.
 
-### What stays in the runbook
+## Final pack, after testing
 
-The edge that is this customer's policy, not a platform change: _____
+# Marlow Handover Pack
 
-## Owner
+**Technical owner:** Sam Okonkwo  
+**Domain champion:** Priya Shah  
+**Runbook:** Screen Feed Timeout
 
-Name, and why it is not the person who uses the draft: _____
+## Part 1. Who does what
 
-## Evals
+**Sam Okonkwo:** Owns desk operations after handover, coordinates incidents and escalations. Books a facility only after the committee minute exists.
 
-The checks an operator can re-run. Dana's two numbers, and the blockers a trace has to catch.
+**Priya Shah:** Supports users of the credit-drafting workflow, reviews drafts, writes recommendations and signs committee submissions.
 
-_____
+**Elena Voss:** Reviews compliance issues and clears or escalates screening cases through Northline.
 
-## Access review
+**Marlow IT:** Investigates and repairs technical connections between Marlow and external systems.
 
-What is still allowed, what is still refused, and who signs: _____
+**Dana Ruiz:** Business sponsor. Measures median cycle time and the four agreed compliance-return reasons.
 
-## Off switch
+**Handover acceptance:** Documentation must fit within four pages, and two analysts must independently process a file without the prototype's creator.
 
-_____
+## Part 2. Runbook: Screen Feed Timeout
 
-## End date
+**Symptom:** Multiple drafts display `review, case: none` without a genuine Northline screening response.
 
-Written in the pack: _____
+**How to confirm:** Check the affected drafts, run history and execution trace. The documented incident showed Screen calls timing out after 30 seconds.
 
-## Platform note
+**Known cause:** Northline migrated its API from v2 to v3 while the pilot continued calling v2. Other potential causes are not established in the source files.
 
-A pattern from more than one file. The desk sample is the source. A note that only retells Harbor fails.
+**Steps:**
 
-_____
+1. Hold affected drafts. Tell Priya not to submit them with unverified screening data.
+2. Check the execution trace and identify the first failed Screen call and affected files.
+3. Ask Elena to verify authoritative screening statuses in Northline.
+4. Escalate the connection problem to Marlow IT for endpoint and version verification.
+5. After IT restores connectivity, run one isolated canary case and confirm an actual Screen response.
+6. Regenerate every affected draft using fresh screening data.
+7. Ask Priya to verify the updated queue and remaining policy blockers before use.
+
+**When to stop and call:** If Screen data cannot be verified or an affected draft would be submitted, stop using that draft. Notify Priya, Elena and Marlow IT. Sam coordinates the operational response.
+
+**Who takes it next:** Marlow IT handles the integration, Elena handles screening verification, Priya handles affected credit files, and Sam coordinates the desk.
+
+**Tell users:** The screening connection failed, affected drafts are unreliable, manual processing remains necessary until verification, and updated drafts require review.
+
+**Missing operational details:** Named IT engineer, tested shutdown procedure, exact monitoring configuration, API change-notification process and approved incident escalation deadlines.
+
+## What I kept, and why
+
+Kept: Screen Feed Timeout
+
+Why: This failure affected six files simultaneously because a critical external API changed versions. The system continued drafting without verified screening data. It requires a coordinated technical and operational response and could recur across multiple clients.
+
+## How it held up
+
+My calls on the three notifications:
+
+1. Wrong legal entity in a Vault file: Fix today
+
+2. Median cycle time 7 days over 15 files: Log it
+
+3. Elena asks why a file was marked ready: Stop
+
+Where Sam Okonkwo made a different call from mine, or could not: The pack lacks detailed procedures for wrong-entity filings, false readiness and KPI breaches.
+
+What I changed in the pack: Added escalation procedures, independent analyst acceptance criteria and explicit operational gaps.
+
+Would they take on the desk with the pack: Not yet
